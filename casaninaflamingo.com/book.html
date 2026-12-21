@@ -60,8 +60,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="images/gallery-pool-12.jpg" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/gallery-pool-12.jpg" imagesrcset="images/gallery-pool-12.webp" fetchpriority="high">
   <link rel="stylesheet" href="vendor/intl-tel-input/css/intlTelInput.css">
   <link rel="stylesheet" href="styles.css?v=20261208b">
 </head>
@@ -105,12 +105,12 @@
   <!-- HERO: the utility-page hero shared with faq.html (same placeholder gradient until the photo lands) -->
   <section class="xp-hero" id="top">
     <div class="xp-hero__img">
-      <img class="xp-media__photo" src="images/gallery-pool-12.jpg"
+      <img class="xp-media__photo" src="images/gallery-pool-12.jpg" srcset="images/gallery-pool-12.webp"
         alt="Balcony chairs and red ginger flowers at Casa Nina Flamingo, with Playa Flamingo bay and the hills beyond"
         width="1968" height="1334" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()">
     </div>
     <div class="xp-hero-overlay" aria-hidden="true"></div>
-    <div class="xp-wrap xp-hero__inner fade-in">
+    <div class="xp-wrap xp-hero__inner">
       <nav aria-label="Breadcrumb" class="xp-hero__kicker"><ol class="xp-breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Book</li></ol></nav>
       <h1 class="xp-display">Book your stay.</h1>
       <p class="xp-hero__sub">The Full Casa, or the Half Casa</p>
@@ -378,7 +378,7 @@
 
   <!-- ALSO ON AIRBNB: the universal .xp-cta band, as on index.html and explore.html -->
   <section class="xp-cta">
-    <div class="xp-media" aria-hidden="true"><div class="xp-media__img xp-ph--dusk"><img class="xp-media__photo" src="images/home-film-poster-dusk.jpg" alt="" width="2000" height="1406" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+    <div class="xp-media" aria-hidden="true"><div class="xp-media__img xp-ph--dusk"><img class="xp-media__photo" src="images/home-film-poster-dusk.jpg" srcset="images/home-film-poster-dusk.webp" alt="" width="2000" height="1406" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
     <div class="xp-wrap xp-cta__inner fade-in">
       <p class="xp-eyebrow">On Airbnb</p>
       <h2>Know your dates? <em>Book instantly on Airbnb.</em></h2>

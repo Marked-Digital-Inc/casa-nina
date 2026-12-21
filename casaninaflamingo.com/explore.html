@@ -61,7 +61,7 @@
 <meta name="twitter:image" content="https://casaninaflamingo.com/images/og/explore.jpg">
 
 <!-- Performance · LCP preload (will 404 harmlessly until the hero photo is exported) -->
-<link rel="preload" as="image" href="images/explore-hero-aerial.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="images/explore-hero-aerial.jpg" imagesrcset="images/explore-hero-aerial.webp" fetchpriority="high">
 
 <!-- ══════════════════════════════════════════════════════════════════
      INTEGRATION NOTES (for Marked Digital)
@@ -109,7 +109,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- schema:start -->
   <script type="application/ld+json">
@@ -832,7 +832,7 @@
 <!-- ══════════════ HERO ══════════════ -->
 <section class="xp-hero">
   <div class="xp-hero__img">
-    <img class="xp-media__photo" src="images/explore-hero-aerial.jpg"
+    <img class="xp-media__photo" src="images/explore-hero-aerial.jpg" srcset="images/explore-hero-aerial.webp"
       alt="Aerial view of Casa Nina Flamingo, marked with a pin, on the hillside above Playa Flamingo's white-sand bay in Guanacaste, Costa Rica"
       width="2000" height="1500" loading="eager" fetchpriority="high" decoding="async"
       onerror="this.remove()">
@@ -940,7 +940,7 @@
         <div class="xp-strip" id="beachStrip" tabindex="0" data-lenis-prevent-horizontal aria-label="Beaches near Casa Nina, scrollable list">
 
           <article class="xp-bcard" data-reveal>
-            <div class="xp-media"><div class="xp-media__img xp-ph--dusk" data-parallax="0.06"><img class="xp-media__photo" src="images/explore/beach-flamingo.jpg" alt="Calm turquoise water and white sand at Playa Flamingo beach, a short walk from Casa Nina" width="1200" height="1380" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+            <div class="xp-media"><div class="xp-media__img xp-ph--dusk" data-parallax="0.06"><img class="xp-media__photo" src="images/explore/beach-flamingo.jpg" srcset="images/explore/beach-flamingo-480.webp 480w, images/explore/beach-flamingo.jpg 640w" sizes="(max-width: 768px) 125vw, 80vw" alt="Calm turquoise water and white sand at Playa Flamingo beach, a short walk from Casa Nina" width="1200" height="1380" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
             <div class="xp-bcard__body">
               <span class="xp-chip">Steps away</span>
               <h3>Playa Flamingo</h3>
@@ -949,7 +949,7 @@
           </article>
 
           <article class="xp-bcard" data-reveal style="--d:90ms">
-            <div class="xp-media"><div class="xp-media__img xp-ph--sea" data-parallax="0.06"><img class="xp-media__photo" src="images/explore/beach-potrero-palms.jpg" alt="Playa Potrero at golden hour: palms along the beachfront wall and the long curve of sand round the bay, near Playa Flamingo, Costa Rica" width="1200" height="1380" style="object-position:62% 50%" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+            <div class="xp-media"><div class="xp-media__img xp-ph--sea" data-parallax="0.06"><img class="xp-media__photo" src="images/explore/beach-potrero-palms.jpg" srcset="images/explore/beach-potrero-palms-480.webp 480w, images/explore/beach-potrero-palms-800.webp 800w, images/explore/beach-potrero-palms.webp 825w" sizes="(max-width: 768px) 185vw, 120vw" alt="Playa Potrero at golden hour: palms along the beachfront wall and the long curve of sand round the bay, near Playa Flamingo, Costa Rica" width="1200" height="1380" style="object-position:62% 50%" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
             <div class="xp-bcard__body">
               <span class="xp-chip">5 min</span>
               <h3>Playa Potrero</h3>
@@ -958,7 +958,7 @@
           </article>
 
           <article class="xp-bcard" data-reveal style="--d:180ms">
-            <div class="xp-media"><div class="xp-media__img xp-ph--sand" data-parallax="0.06"><img class="xp-media__photo" src="images/explore/beach-brasilito.jpg" alt="Fishing boats on the sand in the beach town of Brasilito near Playa Flamingo, Guanacaste" width="1200" height="1380" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+            <div class="xp-media"><div class="xp-media__img xp-ph--sand" data-parallax="0.06"><img class="xp-media__photo" src="images/explore/beach-brasilito.jpg" srcset="images/explore/beach-brasilito-480.webp 480w, images/explore/beach-brasilito-800.webp 800w, images/explore/beach-brasilito.webp 1000w" sizes="(max-width: 768px) 185vw, 120vw" alt="Fishing boats on the sand in the beach town of Brasilito near Playa Flamingo, Guanacaste" width="1200" height="1380" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
             <div class="xp-bcard__body">
               <span class="xp-chip">7 min</span>
               <h3>Brasilito</h3>
@@ -967,7 +967,7 @@
           </article>
 
           <article class="xp-bcard" data-reveal style="--d:270ms">
-            <div class="xp-media"><div class="xp-media__img xp-ph--sea" data-parallax="0.06"><img class="xp-media__photo" src="images/explore/beach-conchal.jpg" alt="Crushed-shell sand and clear turquoise water at Playa Conchal, Guanacaste, Costa Rica" width="1200" height="1380" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+            <div class="xp-media"><div class="xp-media__img xp-ph--sea" data-parallax="0.06"><img class="xp-media__photo" src="images/explore/beach-conchal.jpg" srcset="images/explore/beach-conchal-480.webp 480w, images/explore/beach-conchal-800.webp 800w, images/explore/beach-conchal-1200.webp 1200w, images/explore/beach-conchal-1600.webp 1600w, images/explore/beach-conchal.jpg 1680w" sizes="(max-width: 768px) 220vw, 145vw" alt="Crushed-shell sand and clear turquoise water at Playa Conchal, Guanacaste, Costa Rica" width="1200" height="1380" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
             <div class="xp-bcard__body">
               <span class="xp-chip">10 min</span>
               <h3>Playa Conchal</h3>
@@ -976,7 +976,7 @@
           </article>
 
           <article class="xp-bcard" data-reveal style="--d:360ms">
-            <div class="xp-media"><div class="xp-media__img xp-ph--sand" data-parallax="0.06"><img class="xp-media__photo" src="images/explore/beach-penca.jpg" alt="Sheltered cove with shallow, calm water at Playa Penca near Potrero, Costa Rica" width="1200" height="1380" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+            <div class="xp-media"><div class="xp-media__img xp-ph--sand" data-parallax="0.06"><img class="xp-media__photo" src="images/explore/beach-penca.jpg" srcset="images/explore/beach-penca-480.webp 480w, images/explore/beach-penca-800.webp 800w, images/explore/beach-penca-1200.webp 1200w, images/explore/beach-penca-1600.webp 1600w, images/explore/beach-penca.jpg 1739w" sizes="(max-width: 768px) 175vw, 115vw" alt="Sheltered cove with shallow, calm water at Playa Penca near Potrero, Costa Rica" width="1200" height="1380" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
             <div class="xp-bcard__body">
               <span class="xp-chip">12 min</span>
               <h3>Playa Penca</h3>
@@ -985,7 +985,7 @@
           </article>
 
           <article class="xp-bcard" data-reveal style="--d:450ms">
-            <div class="xp-media"><div class="xp-media__img xp-ph--dusk" data-parallax="0.06"><img class="xp-media__photo" src="images/explore/beach-grande.jpg" alt="Playa Grande beach in Las Baulas National Park, a leatherback turtle nesting site near Tamarindo" width="1200" height="1380" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+            <div class="xp-media"><div class="xp-media__img xp-ph--dusk" data-parallax="0.06"><img class="xp-media__photo" src="images/explore/beach-grande.jpg" srcset="images/explore/beach-grande-480.webp 480w, images/explore/beach-grande-800.webp 800w, images/explore/beach-grande-1200.webp 1200w, images/explore/beach-grande-1600.webp 1600w, images/explore/beach-grande.webp 2240w" sizes="(max-width: 768px) 220vw, 145vw" alt="Playa Grande beach in Las Baulas National Park, a leatherback turtle nesting site near Tamarindo" width="1200" height="1380" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
             <div class="xp-bcard__body">
               <span class="xp-chip">35 min</span>
               <h3>Playa Grande</h3>
@@ -1014,7 +1014,7 @@
 
       <div>
         <div class="xp-feature" data-reveal>
-          <div class="xp-media"><div class="xp-media__img xp-ph--dusk" data-parallax="0.1"><img class="xp-media__photo" src="images/explore/water-catamaran.jpg" alt="Sunset catamaran sail off Playa Flamingo with the Catalina Islands on the horizon" width="1600" height="840" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+          <div class="xp-media"><div class="xp-media__img xp-ph--dusk" data-parallax="0.1"><img class="xp-media__photo" src="images/explore/water-catamaran.jpg" srcset="images/explore/water-catamaran-480.webp 480w, images/explore/water-catamaran-800.webp 800w, images/explore/water-catamaran-1200.webp 1200w, images/explore/water-catamaran-1600.webp 1600w, images/explore/water-catamaran.webp 1920w" sizes="(max-width: 768px) 135vw, 100vw" alt="Sunset catamaran sail off Playa Flamingo with the Catalina Islands on the horizon" width="1600" height="840" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
           <div class="xp-feature__cap">
             <span class="xp-chip">Sails daily &middot; half day</span>
             <h3>The sunset catamaran</h3>
@@ -1024,7 +1024,7 @@
 
         <div class="xp-cardgrid">
           <article class="xp-card" data-reveal>
-            <div class="xp-media"><div class="xp-media__img xp-ph--sea" data-parallax="0.07"><img class="xp-media__photo" src="images/explore/water-sportfishing.jpg" alt="Sportfishing charter departing Marina Flamingo on Costa Rica's Gold Coast" width="1200" height="720" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+            <div class="xp-media"><div class="xp-media__img xp-ph--sea" data-parallax="0.07"><img class="xp-media__photo" src="images/explore/water-sportfishing.jpg" srcset="images/explore/water-sportfishing-480.webp 480w, images/explore/water-sportfishing-800.webp 800w, images/explore/water-sportfishing-1200.webp 1200w, images/explore/water-sportfishing-1600.webp 1600w, images/explore/water-sportfishing.webp 2400w" sizes="(max-width: 768px) 105vw, 50vw" alt="Sportfishing charter departing Marina Flamingo on Costa Rica's Gold Coast" width="1200" height="720" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
             <div class="xp-card__body">
               <span class="xp-chip">Marina Flamingo &middot; 5 min</span>
               <h3>Sportfishing</h3>
@@ -1033,7 +1033,7 @@
           </article>
 
           <article class="xp-card" data-reveal style="--d:110ms">
-            <div class="xp-media"><div class="xp-media__img xp-ph--ink" data-parallax="0.07"><img class="xp-media__photo" src="images/explore/water-catalinas.jpg" alt="Snorkeling and scuba diving with rays at the Catalina Islands off Guanacaste, Costa Rica" width="1200" height="720" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+            <div class="xp-media"><div class="xp-media__img xp-ph--ink" data-parallax="0.07"><img class="xp-media__photo" src="images/explore/water-catalinas.jpg" srcset="images/explore/water-catalinas-480.webp 480w, images/explore/water-catalinas-800.webp 800w, images/explore/water-catalinas.webp 1000w" sizes="(max-width: 768px) 115vw, 60vw" alt="Snorkeling and scuba diving with rays at the Catalina Islands off Guanacaste, Costa Rica" width="1200" height="720" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
             <div class="xp-card__body">
               <span class="xp-chip">40 min by boat</span>
               <h3>The Catalina Islands</h3>
@@ -1042,7 +1042,7 @@
           </article>
 
           <article class="xp-card" data-reveal>
-            <div class="xp-media"><div class="xp-media__img xp-ph--sea" data-parallax="0.07"><img class="xp-media__photo" src="images/explore/water-surf.jpg" alt="Surf lesson on a beginner-friendly wave at Tamarindo beach, 25 minutes from Playa Flamingo" width="1200" height="720" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+            <div class="xp-media"><div class="xp-media__img xp-ph--sea" data-parallax="0.07"><img class="xp-media__photo" src="images/explore/water-surf.jpg" srcset="images/explore/water-surf-480.webp 480w, images/explore/water-surf-800.webp 800w, images/explore/water-surf-1200.webp 1200w, images/explore/water-surf-1600.webp 1600w, images/explore/water-surf.webp 1920w" sizes="(max-width: 768px) 135vw, 70vw" alt="Surf lesson on a beginner-friendly wave at Tamarindo beach, 25 minutes from Playa Flamingo" width="1200" height="720" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
             <div class="xp-card__body">
               <span class="xp-chip">Tamarindo &middot; 25 min</span>
               <h3>Learn to surf</h3>
@@ -1051,7 +1051,7 @@
           </article>
 
           <article class="xp-card" data-reveal style="--d:110ms">
-            <div class="xp-media"><div class="xp-media__img xp-ph--dusk" data-parallax="0.07"><img class="xp-media__photo" src="images/explore/water-paddle.jpg" alt="Kayaks and stand-up paddleboards on calm morning water in Flamingo Bay, Costa Rica" width="1200" height="720" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+            <div class="xp-media"><div class="xp-media__img xp-ph--dusk" data-parallax="0.07"><img class="xp-media__photo" src="images/explore/water-paddle.jpg" srcset="images/explore/water-paddle-480.webp 480w, images/explore/water-paddle-800.webp 800w, images/explore/water-paddle-1200.webp 1200w, images/explore/water-paddle-1600.webp 1600w, images/explore/water-paddle.webp 1860w" sizes="(max-width: 768px) 135vw, 70vw" alt="Kayaks and stand-up paddleboards on calm morning water in Flamingo Bay, Costa Rica" width="1200" height="720" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
             <div class="xp-card__body">
               <span class="xp-chip">Calm mornings</span>
               <h3>Kayak &amp; paddleboard</h3>
@@ -1077,7 +1077,7 @@
 
       <div>
         <div class="xp-feature" data-reveal>
-          <div class="xp-media"><div class="xp-media__img xp-ph--ink" data-parallax="0.1"><img class="xp-media__photo" src="images/explore/land-zipline.jpg" alt="Zip-lining over the forest canopy toward the ocean near Playa Flamingo, Guanacaste" width="1600" height="840" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+          <div class="xp-media"><div class="xp-media__img xp-ph--ink" data-parallax="0.1"><img class="xp-media__photo" src="images/explore/land-zipline.jpg" srcset="images/explore/land-zipline-480.webp 480w, images/explore/land-zipline-800.webp 800w, images/explore/land-zipline.webp 1100w" sizes="(max-width: 768px) 120vw, 100vw" alt="Zip-lining over the forest canopy toward the ocean near Playa Flamingo, Guanacaste" width="1600" height="840" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
           <div class="xp-feature__cap">
             <span class="xp-chip">Diamante &middot; 25 min</span>
             <h3>Canopy zip-lining</h3>
@@ -1087,7 +1087,7 @@
 
         <div class="xp-cardgrid">
           <article class="xp-card" data-reveal>
-            <div class="xp-media"><div class="xp-media__img xp-ph--sand" data-parallax="0.07"><img class="xp-media__photo" src="images/explore/land-horseback.jpg" alt="Horseback riding along the beach at low tide near Playa Flamingo, Costa Rica" width="1200" height="720" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+            <div class="xp-media"><div class="xp-media__img xp-ph--sand" data-parallax="0.07"><img class="xp-media__photo" src="images/explore/land-horseback.jpg" srcset="images/explore/land-horseback-480.webp 480w, images/explore/land-horseback-800.webp 800w, images/explore/land-horseback-1200.webp 1200w, images/explore/land-horseback-1600.webp 1600w, images/explore/land-horseback.webp 1731w" sizes="(max-width: 768px) 115vw, 60vw" alt="Horseback riding along the beach at low tide near Playa Flamingo, Costa Rica" width="1200" height="720" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
             <div class="xp-card__body">
               <span class="xp-chip">Beach &amp; ridge</span>
               <h3>Horseback riding</h3>
@@ -1096,7 +1096,7 @@
           </article>
 
           <article class="xp-card" data-reveal style="--d:110ms">
-            <div class="xp-media"><div class="xp-media__img xp-ph--sand" data-parallax="0.07"><img class="xp-media__photo" src="images/explore/land-atv.jpg" alt="ATV tour on a ridge trail with Pacific views above Costa Rica's Gold Coast" width="1200" height="720" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+            <div class="xp-media"><div class="xp-media__img xp-ph--sand" data-parallax="0.07"><img class="xp-media__photo" src="images/explore/land-atv.jpg" srcset="images/explore/land-atv-480.webp 480w, images/explore/land-atv.webp 674w" sizes="(max-width: 768px) 115vw, 60vw" alt="ATV tour on a ridge trail with Pacific views above Costa Rica's Gold Coast" width="1200" height="720" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
             <div class="xp-card__body">
               <span class="xp-chip">Mountain + coast</span>
               <h3>ATV &amp; UTV tours</h3>
@@ -1105,7 +1105,7 @@
           </article>
 
           <article class="xp-card" data-reveal>
-            <div class="xp-media"><div class="xp-media__img xp-ph--sand" data-parallax="0.07"><img class="xp-media__photo" src="images/explore/land-golf.jpg" alt="Fairway at Reserva Conchal's Robert Trent Jones II golf course near Playa Conchal" width="1200" height="720" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+            <div class="xp-media"><div class="xp-media__img xp-ph--sand" data-parallax="0.07"><img class="xp-media__photo" src="images/explore/land-golf.jpg" srcset="images/explore/land-golf-480.webp 480w, images/explore/land-golf-800.webp 800w, images/explore/land-golf-1200.webp 1200w, images/explore/land-golf.webp 1600w" sizes="(max-width: 768px) 135vw, 70vw" alt="Fairway at Reserva Conchal's Robert Trent Jones II golf course near Playa Conchal" width="1200" height="720" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
             <div class="xp-card__body">
               <span class="xp-chip">Reserva Conchal &middot; 10 min</span>
               <h3>Championship golf</h3>
@@ -1114,7 +1114,7 @@
           </article>
 
           <article class="xp-card" data-reveal style="--d:110ms">
-            <div class="xp-media"><div class="xp-media__img xp-ph--sand" data-parallax="0.07"><img class="xp-media__photo" src="images/explore/land-spa.jpg" alt="Poolside massage set up at a private luxury villa in Playa Flamingo" width="1200" height="720" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+            <div class="xp-media"><div class="xp-media__img xp-ph--sand" data-parallax="0.07"><img class="xp-media__photo" src="images/explore/land-spa.jpg" srcset="images/explore/land-spa-480.webp 480w, images/explore/land-spa.webp 500w" sizes="(max-width: 768px) 115vw, 60vw" alt="Poolside massage set up at a private luxury villa in Playa Flamingo" width="1200" height="720" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
             <div class="xp-card__body">
               <span class="xp-chip">No drive at all</span>
               <h3>Spa, at the villa</h3>
@@ -1141,7 +1141,7 @@
       <div>
         <div class="xp-row" data-reveal>
           <div class="xp-row__media">
-            <div class="xp-media"><div class="xp-media__img xp-ph--ink" data-parallax="0.09"><img class="xp-media__photo" src="images/explore/trip-rincon.jpg" alt="Fumaroles and forest trails at Rincon de la Vieja volcano national park, Guanacaste" width="1200" height="900" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+            <div class="xp-media"><div class="xp-media__img xp-ph--ink" data-parallax="0.09"><img class="xp-media__photo" src="images/explore/trip-rincon.jpg" srcset="images/explore/trip-rincon-480.webp 480w, images/explore/trip-rincon-800.webp 800w, images/explore/trip-rincon.jpg 940w" sizes="(max-width: 768px) 145vw, 145vw" alt="Fumaroles and forest trails at Rincon de la Vieja volcano national park, Guanacaste" width="1200" height="900" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
           </div>
           <div class="xp-row__text">
             <span class="xp-chip">Full day &middot; ~90 min</span>
@@ -1152,7 +1152,7 @@
 
         <div class="xp-row xp-row--flip" data-reveal>
           <div class="xp-row__media">
-            <div class="xp-media"><div class="xp-media__img xp-ph--sea" data-parallax="0.09"><img class="xp-media__photo" src="images/explore/trip-paloverde.jpg" alt="River safari boat among waterbirds on the Tempisque River in Palo Verde National Park" width="1200" height="900" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+            <div class="xp-media"><div class="xp-media__img xp-ph--sea" data-parallax="0.09"><img class="xp-media__photo" src="images/explore/trip-paloverde.jpg" srcset="images/explore/trip-paloverde-480.webp 480w, images/explore/trip-paloverde-800.webp 800w, images/explore/trip-paloverde.webp 1100w" sizes="(max-width: 768px) 135vw, 135vw" alt="River safari boat among waterbirds on the Tempisque River in Palo Verde National Park" width="1200" height="900" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
           </div>
           <div class="xp-row__text">
             <span class="xp-chip">Full day &middot; ~75 min</span>
@@ -1163,7 +1163,7 @@
 
         <div class="xp-row" data-reveal>
           <div class="xp-row__media">
-            <div class="xp-media"><div class="xp-media__img xp-ph--sand" data-parallax="0.09"><img class="xp-media__photo" src="images/explore/trip-llanos.jpg" alt="Llanos de Cortes waterfall and its sandy swimming pool near Bagaces, Costa Rica" width="1200" height="900" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+            <div class="xp-media"><div class="xp-media__img xp-ph--sand" data-parallax="0.09"><img class="xp-media__photo" src="images/explore/trip-llanos.jpg" srcset="images/explore/trip-llanos-480.webp 480w, images/explore/trip-llanos-800.webp 800w, images/explore/trip-llanos-1200.webp 1200w, images/explore/trip-llanos.jpg 1351w" sizes="(max-width: 768px) 145vw, 145vw" alt="Llanos de Cortes waterfall and its sandy swimming pool near Bagaces, Costa Rica" width="1200" height="900" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
           </div>
           <div class="xp-row__text">
             <span class="xp-chip">Half day &middot; ~70 min</span>
@@ -1173,7 +1173,7 @@
         </div>
 
         <div class="xp-banner" data-reveal>
-          <div class="xp-media" aria-hidden="true"><div class="xp-media__img xp-ph--ink" data-parallax="0.06"><img class="xp-media__photo" src="images/explore/trip-arenal.jpg" alt="Arenal Volcano rising over the rainforest, a multi-day trip from Playa Flamingo" width="1600" height="900" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+          <div class="xp-media" aria-hidden="true"><div class="xp-media__img xp-ph--ink" data-parallax="0.06"><img class="xp-media__photo" src="images/explore/trip-arenal.jpg" srcset="images/explore/trip-arenal.webp" alt="Arenal Volcano rising over the rainforest, a multi-day trip from Playa Flamingo" width="1600" height="900" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
           <div class="xp-banner__inner">
             <div>
               <span class="xp-chip">With an overnight</span>
@@ -1274,7 +1274,7 @@
 
 <!-- ══════════════ CTA ══════════════ -->
 <section class="xp-cta">
-  <div class="xp-media" aria-hidden="true"><div class="xp-media__img xp-ph--dusk"><img class="xp-media__photo" src="images/home-film-poster-dusk.jpg" alt="" width="2000" height="1406" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+  <div class="xp-media" aria-hidden="true"><div class="xp-media__img xp-ph--dusk"><img class="xp-media__photo" src="images/home-film-poster-dusk.jpg" srcset="images/home-film-poster-dusk.webp" alt="" width="2000" height="1406" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
   <div class="xp-wrap xp-cta__inner">
     <p class="xp-eyebrow" data-reveal>The Casa Nina concierge</p>
     <h2 data-reveal style="--d:120ms">Choose the days. <em>We&rsquo;ll arrange the rest.</em></h2>
