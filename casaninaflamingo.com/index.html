@@ -59,8 +59,8 @@
   <meta name="twitter:image" content="https://casaninaflamingo.com/images/og/home-dusk.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="images/home-hero-villa-pool.jpg" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/home-hero-villa-pool.jpg" imagesrcset="images/home-hero-villa-pool.webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css?v=20261208b">
 </head>
 <body class="page-cn page-home">
@@ -103,13 +103,13 @@
   <!-- HERO: the universal .xp-hero (same structure as explore.html), sized for the homepage's longer stack in styles.css section F -->
   <section class="xp-hero" id="home">
     <div class="xp-hero__img">
-      <img class="xp-media__photo" src="images/home-hero-villa-pool.jpg"
+      <img class="xp-media__photo" src="images/home-hero-villa-pool.jpg" srcset="images/home-hero-villa-pool.webp"
         alt="Casa Nina Flamingo from the pool: three floors of terraces above the private infinity pool, Playa Flamingo, Costa Rica"
         width="2000" height="1412" loading="eager" fetchpriority="high" decoding="async"
         onerror="this.remove()">
     </div>
     <div class="xp-hero-overlay" aria-hidden="true"></div><!-- the navy overlay, as on explore, the-casa, concierge and the FAQ -->
-    <div class="xp-wrap xp-hero__inner fade-in">
+    <div class="xp-wrap xp-hero__inner">
       <p class="xp-eyebrow xp-hero__kicker">Playa Flamingo &middot; Costa Rica</p>
       <!-- Two intended lines. Each phrase stays whole (nowrap span), so on a phone,
            where a line is wider than the screen, it breaks between phrases only. -->
@@ -160,7 +160,7 @@
     <div class="container">
       <figure class="film fade-in" id="filmPlayer" data-youtube-id="lwvIslSuoEo" data-vimeo-id="" data-video-src="">
         <div class="film__frame">
-          <img class="film__poster" src="images/home-film-poster-dusk.jpg" alt="Casa Nina Flamingo at dusk, every room lit, above the infinity pool in Playa Flamingo, Costa Rica" width="2000" height="1406" loading="lazy" decoding="async">
+          <img class="film__poster" src="images/home-film-poster-dusk.jpg" srcset="images/home-film-poster-dusk-480.webp 480w, images/home-film-poster-dusk-800.webp 800w, images/home-film-poster-dusk-1200.webp 1200w, images/home-film-poster-dusk-1600.webp 1600w, images/home-film-poster-dusk.webp 2000w" sizes="(max-width: 768px) 100vw, 105vw" alt="Casa Nina Flamingo at dusk, every room lit, above the infinity pool in Playa Flamingo, Costa Rica" width="2000" height="1406" loading="lazy" decoding="async">
           <button type="button" class="film__play" aria-label="Play the film" hidden>
             <span class="film__ring"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg></span>
             <span class="film__label">Play the film</span>
@@ -227,27 +227,27 @@
       </div>
       <div class="villa-grid">
         <div class="villa-card fade-in">
-          <div class="villa-card-image"><img src="images/gallery-living-06.jpg" alt="Open-plan living room and kitchen at Casa Nina Flamingo, the doors open to the pool" width="1600" height="1067" loading="lazy" decoding="async"></div>
+          <div class="villa-card-image"><img src="images/gallery-living-06.jpg" srcset="images/gallery-living-06-480.webp 480w, images/gallery-living-06-800.webp 800w, images/gallery-living-06-1200.webp 1200w, images/gallery-living-06.webp 1600w" sizes="(max-width: 768px) 105vw, 55vw" alt="Open-plan living room and kitchen at Casa Nina Flamingo, the doors open to the pool" width="1600" height="1067" loading="lazy" decoding="async"></div>
           <div class="villa-card-content"><h3>Two living rooms</h3><p>One on each of the main floors, with sliding doors to the terraces. Somewhere for the film and somewhere for the card game.</p></div>
         </div>
         <div class="villa-card fade-in">
-          <div class="villa-card-image"><img src="images/gallery-kitchens-01.jpg" alt="The first-floor kitchen at Casa Nina Flamingo: white cabinetry, a navy island with bar seating, the terrace beyond" width="2000" height="1333" loading="lazy" decoding="async"></div>
+          <div class="villa-card-image"><img src="images/gallery-kitchens-01.jpg" srcset="images/gallery-kitchens-01-480.webp 480w, images/gallery-kitchens-01-800.webp 800w, images/gallery-kitchens-01-1200.webp 1200w, images/gallery-kitchens-01-1600.webp 1600w, images/gallery-kitchens-01.webp 2000w" sizes="(max-width: 768px) 105vw, 55vw" alt="The first-floor kitchen at Casa Nina Flamingo: white cabinetry, a navy island with bar seating, the terrace beyond" width="2000" height="1333" loading="lazy" decoding="async"></div>
           <div class="villa-card-content"><h3>Two kitchens</h3><p>Fully equipped, each with an island. Cook together, cook apart, or hand the whole thing to our chef.</p></div>
         </div>
         <div class="villa-card fade-in">
-          <div class="villa-card-image"><img src="images/43-casanina68-1200.jpg" alt="A live-edge wood bed with sliding doors to the terrace at Casa Nina Flamingo" width="1200" height="800" loading="lazy" decoding="async"></div>
+          <div class="villa-card-image"><img src="images/43-casanina68-1200.jpg" srcset="images/43-casanina68-1200-480.webp 480w, images/43-casanina68-1200-800.webp 800w, images/43-casanina68-1200.webp 1200w" sizes="(max-width: 768px) 105vw, 55vw" alt="A live-edge wood bed with sliding doors to the terrace at Casa Nina Flamingo" width="1200" height="800" loading="lazy" decoding="async"></div>
           <div class="villa-card-content"><h3>Seven bedrooms</h3><p>King and queen beds, premium linens, blackout curtains, air conditioning, and a view from every one of them.</p></div>
         </div>
         <div class="villa-card fade-in">
-          <div class="villa-card-image"><img src="images/gallery-pool-02.jpg" alt="The infinity pool at Casa Nina Flamingo at sunset, the sky turning pink over the bay" width="1600" height="1067" loading="lazy" decoding="async"></div>
+          <div class="villa-card-image"><img src="images/gallery-pool-02.jpg" srcset="images/gallery-pool-02-480.webp 480w, images/gallery-pool-02-800.webp 800w, images/gallery-pool-02-1200.webp 1200w, images/gallery-pool-02.webp 1600w" sizes="(max-width: 768px) 105vw, 55vw" alt="The infinity pool at Casa Nina Flamingo at sunset, the sky turning pink over the bay" width="1600" height="1067" loading="lazy" decoding="async"></div>
           <div class="villa-card-content"><h3>The infinity pool</h3><p>Private and facing the Pacific, with a powder room and an outdoor shower beside it so the sand stays outside.</p></div>
         </div>
         <div class="villa-card fade-in">
-          <div class="villa-card-image"><img src="images/gallery-pool-10.jpg" alt="The rooftop lounge and grill at sunset, the bay below at Casa Nina Flamingo" width="1600" height="1067" loading="lazy" decoding="async"></div>
+          <div class="villa-card-image"><img src="images/gallery-pool-10.jpg" srcset="images/gallery-pool-10-480.webp 480w, images/gallery-pool-10-800.webp 800w, images/gallery-pool-10-1200.webp 1200w, images/gallery-pool-10.webp 1600w" sizes="(max-width: 768px) 105vw, 55vw" alt="The rooftop lounge and grill at sunset, the bay below at Casa Nina Flamingo" width="1600" height="1067" loading="lazy" decoding="async"></div>
           <div class="villa-card-content"><h3>The rooftop terrace</h3><p>The whole group at golden hour, drinks in hand, the bay turning orange below.</p></div>
         </div>
         <div class="villa-card fade-in">
-          <div class="villa-card-image"><img src="images/gallery-casa-elevator.jpg" alt="The private elevator at Casa Nina Flamingo, seen from the stair landing" width="1600" height="1067" loading="lazy" decoding="async"></div>
+          <div class="villa-card-image"><img src="images/gallery-casa-elevator.jpg" srcset="images/gallery-casa-elevator-480.webp 480w, images/gallery-casa-elevator-800.webp 800w, images/gallery-casa-elevator-1200.webp 1200w, images/gallery-casa-elevator.webp 1600w" sizes="(max-width: 768px) 105vw, 55vw" alt="The private elevator at Casa Nina Flamingo, seen from the stair landing" width="1600" height="1067" loading="lazy" decoding="async"></div>
           <div class="villa-card-content"><h3>The private elevator</h3><p>Serving all three floors, so grandparents and toddlers move through the house as easily as everyone else.</p></div>
         </div>
       </div>
@@ -265,11 +265,11 @@
         <h2 class="xp-display xp-display--3">A first look inside</h2>
       </div>
       <div class="gallery-grid">
-        <div class="gallery-item fade-in"><img src="images/gallery-living-05.jpg" alt="The sofa at Casa Nina Flamingo looking out through the sliding doors to the pool terrace" width="1600" height="1067" loading="lazy" decoding="async"></div>
-        <div class="gallery-item fade-in"><img src="images/gallery-kitchens-09.jpg" alt="Second-floor dining: the live-edge table and bench beside the kitchen at Casa Nina Flamingo" width="2000" height="1333" loading="lazy" decoding="async"></div>
-        <div class="gallery-item fade-in"><img src="images/48-casanina5-1200.jpg" alt="Bedroom at Casa Nina Flamingo with a crib and balcony doors overlooking the pool" width="1200" height="800" loading="lazy" decoding="async"></div>
-        <div class="gallery-item fade-in"><img src="images/gallery-living-06.jpg" alt="Open-plan living room and kitchen at Casa Nina Flamingo, the doors open to the pool" width="1600" height="1067" loading="lazy" decoding="async"></div>
-        <div class="gallery-item fade-in"><img src="images/gallery-bedrooms-04.jpg" alt="A live-edge headboard and doors straight out to the pool terrace at Casa Nina Flamingo" width="1600" height="1067" loading="lazy" decoding="async"></div>
+        <div class="gallery-item fade-in"><img src="images/gallery-living-05.jpg" srcset="images/gallery-living-05-480.webp 480w, images/gallery-living-05-800.webp 800w, images/gallery-living-05-1200.webp 1200w, images/gallery-living-05.webp 1600w" sizes="(max-width: 768px) 155vw, 80vw" alt="The sofa at Casa Nina Flamingo looking out through the sliding doors to the pool terrace" width="1600" height="1067" loading="lazy" decoding="async"></div>
+        <div class="gallery-item fade-in"><img src="images/gallery-kitchens-09.jpg" srcset="images/gallery-kitchens-09-480.webp 480w, images/gallery-kitchens-09-800.webp 800w, images/gallery-kitchens-09-1200.webp 1200w, images/gallery-kitchens-09-1600.webp 1600w, images/gallery-kitchens-09.webp 2000w" sizes="(max-width: 768px) 75vw, 40vw" alt="Second-floor dining: the live-edge table and bench beside the kitchen at Casa Nina Flamingo" width="2000" height="1333" loading="lazy" decoding="async"></div>
+        <div class="gallery-item fade-in"><img src="images/48-casanina5-1200.jpg" srcset="images/48-casanina5-1200-480.webp 480w, images/48-casanina5-1200-800.webp 800w, images/48-casanina5-1200.webp 1200w" sizes="(max-width: 768px) 75vw, 40vw" alt="Bedroom at Casa Nina Flamingo with a crib and balcony doors overlooking the pool" width="1200" height="800" loading="lazy" decoding="async"></div>
+        <div class="gallery-item fade-in"><img src="images/gallery-living-06.jpg" srcset="images/gallery-living-06-480.webp 480w, images/gallery-living-06-800.webp 800w, images/gallery-living-06-1200.webp 1200w, images/gallery-living-06.webp 1600w" sizes="(max-width: 768px) 75vw, 40vw" alt="Open-plan living room and kitchen at Casa Nina Flamingo, the doors open to the pool" width="1600" height="1067" loading="lazy" decoding="async"></div>
+        <div class="gallery-item fade-in"><img src="images/gallery-bedrooms-04.jpg" srcset="images/gallery-bedrooms-04-480.webp 480w, images/gallery-bedrooms-04-800.webp 800w, images/gallery-bedrooms-04-1200.webp 1200w, images/gallery-bedrooms-04.webp 1600w" sizes="(max-width: 768px) 75vw, 40vw" alt="A live-edge headboard and doors straight out to the pool terrace at Casa Nina Flamingo" width="1600" height="1067" loading="lazy" decoding="async"></div>
       </div>
       <div class="xp-sec-cta xp-sec-cta--center">
         <a href="gallery.html" class="xp-btn xp-btn--navy">See all photos</a>
@@ -295,7 +295,7 @@
           <a href="book.html#availability" class="xp-btn xp-btn--navy">Check availability</a>
         </div>
         <div class="experience-image fade-in">
-          <img src="images/gallery-views-01.jpg" alt="Playa Flamingo bay from Casa Nina Flamingo: the anchorage, the beach and the hills beyond the trees" width="1600" height="1067" loading="lazy" decoding="async">
+          <img src="images/gallery-views-01.jpg" srcset="images/gallery-views-01-480.webp 480w, images/gallery-views-01-800.webp 800w, images/gallery-views-01-1200.webp 1200w, images/gallery-views-01.webp 1600w" sizes="(max-width: 768px) 105vw, 95vw" alt="Playa Flamingo bay from Casa Nina Flamingo: the anchorage, the beach and the hills beyond the trees" width="1600" height="1067" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -326,7 +326,7 @@
         </div>
         <div class="home-conc__media">
           <figure class="home-conc__photo fade-in">
-            <img src="images/explore/water-catamaran.jpg" alt="A catamaran under sail at sunset off the Guanacaste coast, one of the day trips our concierge arranges" width="1920" height="1279" loading="lazy" decoding="async">
+            <img src="images/explore/water-catamaran.jpg" srcset="images/explore/water-catamaran-480.webp 480w, images/explore/water-catamaran-800.webp 800w, images/explore/water-catamaran-1200.webp 1200w, images/explore/water-catamaran-1600.webp 1600w, images/explore/water-catamaran.webp 1920w" sizes="(max-width: 768px) 100vw, 105vw" alt="A catamaran under sail at sunset off the Guanacaste coast, one of the day trips our concierge arranges" width="1920" height="1279" loading="lazy" decoding="async">
           </figure>
         <ul class="home-conc__list fade-in" aria-label="A few of the experiences we arrange">
           <li><svg class="service-icon" aria-hidden="true"><use href="#i-chef"/></svg><span>Private chef</span></li>
@@ -444,7 +444,7 @@
 
   <!-- BOOKING CTA (universal .xp-cta band; id="booking" kept for older links into this band) -->
   <section class="xp-cta" id="booking">
-    <div class="xp-media" aria-hidden="true"><div class="xp-media__img xp-ph--dusk"><img class="xp-media__photo" src="images/home-film-poster-dusk.jpg" alt="" width="2000" height="1406" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
+    <div class="xp-media" aria-hidden="true"><div class="xp-media__img xp-ph--dusk"><img class="xp-media__photo" src="images/home-film-poster-dusk.jpg" srcset="images/home-film-poster-dusk.webp" alt="" width="2000" height="1406" loading="lazy" decoding="async" onerror="this.remove()"></div></div>
     <div class="xp-wrap xp-cta__inner fade-in">
       <p class="xp-eyebrow">Reserve your stay</p>
       <h2>Begin your <em>escape.</em></h2>

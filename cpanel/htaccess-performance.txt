@@ -1,0 +1,64 @@
+# ===========================================================================
+# Casa Nina Flamingo: speed settings for the .htaccess file in public_html
+#
+# HOW TO ADD THIS
+# 1. cPanel > File Manager > public_html. Click Settings (top right) and tick
+#    "Show Hidden Files (dotfiles)", then Save.
+# 2. Right-click .htaccess > Edit. (If there is no .htaccess, click
+#    + File, name it .htaccess, then edit it.)
+# 3. If the file ALREADY has a section starting with "<IfModule mod_expires.c>"
+#    or "<IfModule mod_deflate.c>", the server already does this: leave the
+#    file as it is and tell Claude what it contains.
+#    Otherwise paste everything below the line of dashes at the very END of
+#    the file. Do not change or remove anything that is already there.
+# 4. Save, then open casaninaflamingo.com in a private window and click
+#    through a few pages. If any page shows "Internal Server Error", remove
+#    what you pasted and save again: the site is back to normal at once.
+#
+# WHAT IT DOES (nothing on the page looks different)
+# - Compresses text files (HTML, CSS, JS) before sending: styles.css goes
+#   from 170 KB to about 39 KB over the wire.
+# - Lets returning visitors' browsers keep photos and fonts for a year and
+#   CSS/JS for a week instead of downloading them again on every visit.
+# - Pages themselves (HTML) are always checked fresh, so text edits show
+#   up straight away.
+# - If you ever REPLACE a photo but keep the same file name, returning
+#   visitors may keep seeing the old one: give the new photo a new name.
+# ---------------------------------------------------------------------------
+
+# --- Casa Nina speed settings (start) ---
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/x-javascript application/json application/xml text/xml image/svg+xml application/manifest+json
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html                "access plus 0 seconds"
+  ExpiresByType text/css                 "access plus 1 week"
+  ExpiresByType application/javascript   "access plus 1 week"
+  ExpiresByType text/javascript          "access plus 1 week"
+  ExpiresByType image/jpeg               "access plus 1 year"
+  ExpiresByType image/png                "access plus 1 year"
+  ExpiresByType image/webp               "access plus 1 year"
+  ExpiresByType image/svg+xml            "access plus 1 year"
+  ExpiresByType image/x-icon             "access plus 1 year"
+  ExpiresByType image/vnd.microsoft.icon "access plus 1 year"
+  ExpiresByType font/woff2               "access plus 1 year"
+  ExpiresByType video/mp4                "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.html?$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(jpe?g|png|webp|svg|ico|woff2?|mp4)$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+</IfModule>
+# --- Casa Nina speed settings (end) ---
