@@ -156,7 +156,10 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     e.preventDefault();
     const target = document.querySelector(href);
     if (target) {
-      const offset = 80;
+      /* Book page (2026-12-22): use the target's own scroll-margin-top, so the card buttons and
+         "Compare layouts" land where a book.html#availability link does. Other pages keep 80px. */
+      const sm = document.body.classList.contains('page-book') ? parseFloat(getComputedStyle(target).scrollMarginTop) : NaN;
+      const offset = isNaN(sm) ? 80 : sm;
       const pos = target.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top: pos, behavior: 'smooth' });
     }

@@ -63,7 +63,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="images/gallery-pool-12.jpg" imagesrcset="images/gallery-pool-12.webp" fetchpriority="high">
   <link rel="stylesheet" href="vendor/intl-tel-input/css/intlTelInput.css">
-  <link rel="stylesheet" href="styles.css?v=20261208b">
+  <link rel="stylesheet" href="styles.css?v=20261222">
 </head>
 <body class="page-cn page-book">
 
@@ -120,100 +120,31 @@
     <div class="xp-hero__cue" aria-hidden="true"><span>Scroll</span><i></i></div>
   </section>
 
-  <!-- BOOKING OPTIONS. id="january-rate": the site-wide bar and the homepage hero card link here while
-       the January rate runs (the rate sits inside each card). Remove the id in February 2027. -->
-  <section class="book-options section-padding" id="january-rate" aria-labelledby="options-title">
-    <div class="container">
-      <div class="book-options__head fade-in">
-        <p class="xp-eyebrow xp-eyebrow--center">Choose your stay</p>
-        <h2 class="xp-display xp-display--3" id="options-title">Full Casa or Half Casa</h2>
-        <p class="body-text mx-auto">Both include our concierge and private airport transfers from Liberia (LIR), and when you reserve the Half Casa, the pool and patio are exclusively yours and never shared with anyone else.<br><a href="the-casa.html#floorplans">Compare both layouts in detail</a>.</p>
-      </div>
-      <div class="booking-options fade-in">
-
-        <!-- FULL CASA -->
-        <article class="booking-card">
-          <span class="xp-chip">Most popular</span>
-          <h3>Full Casa</h3>
-          <p class="booking-card__sub">Everyone you love, under one roof</p>
-          <ul class="booking-details">
-            <li><strong>7 Bedrooms &middot; 6 Bathrooms</strong></li>
-            <li class="booking-details__break">Sleeps up to 14 guests</li>
-            <li>All 3 floors &middot; 2 kitchens &middot; 2 living rooms</li>
-            <li>Private infinity pool &middot; Rooftop terrace</li>
-            <li>Elevator access &middot; 24/7 security</li>
-          </ul>
-          <!-- January rate: shown in place of the "From" price below while the offer runs (styles.css hides
-               .option-card__from beside it). main.js removes [data-promo] after January 28, 2027; delete in February. -->
-          <div class="jr-card" data-promo>
-            <p class="jr-card__top"><span class="jr-card__label">The January rate</span><span class="jr-card__badge">20% off</span></p>
-            <p class="jr-card__dates">Nights from January 6 to 31</p>
-            <p class="jr-card__price"><s><span class="jr__sr">High-season rate </span>$2,499</s>$1,999<span class="jr-card__unit">USD / night</span></p>
-            <a class="jr-card__more" href="rates.html#seasons">See all seasonal rates</a>
-          </div>
-          <p class="option-card__from">From<strong>$1,999 USD / night</strong><a href="rates.html#seasons">See all seasonal rates</a></p>
-          <div class="booking-card__btns">
-            <!-- data-cal-month opens the calendar on January 2027; it does nothing once that month has passed. -->
-            <a href="#availability" data-option="full" data-cal-month="2027-01" class="xp-btn xp-btn--solid">Check Full Casa dates</a>
-            <a data-location="book_card_full" href="https://www.airbnb.ca/rooms/553696885568872196" target="_blank" rel="noopener" class="xp-btn xp-btn--navy">Book on Airbnb</a>
-          </div>
-        </article>
-
-        <!-- HALF CASA -->
-        <article class="booking-card">
-          <span class="xp-chip">Intimate getaway</span>
-          <h3>Half Casa</h3>
-          <p class="booking-card__sub">Pool and patio exclusively yours</p>
-          <ul class="booking-details">
-            <li><strong>3 Bedrooms &middot; 2.5 Bathrooms</strong></li>
-            <li class="booking-details__break">Sleeps 4 to 6 guests</li>
-            <li>Private first-floor residence &middot; Own entrance</li>
-            <li>Full kitchen &middot; Living &amp; dining area</li>
-            <li>Pool access &middot; 24/7 security</li>
-          </ul>
-          <!-- January 5 for the 2026-27 holidays only (January 6 and 7 are at the January rate). Restore "January 7" in February 2027. -->
-          <p class="booking-card__note">Not offered over the holidays, <span class="cn-nowrap">December 17 &ndash; January 5</span>.</p>
-          <div class="jr-card" data-promo>
-            <p class="jr-card__top"><span class="jr-card__label">The January rate</span><span class="jr-card__badge">30% off</span></p>
-            <p class="jr-card__dates">Nights from January 6 to 31</p>
-            <p class="jr-card__price"><s><span class="jr__sr">High-season rate </span>$999</s>$699<span class="jr-card__unit">USD / night</span></p>
-            <a class="jr-card__more" href="rates.html#seasons">See all seasonal rates</a>
-          </div>
-          <p class="option-card__from">From<strong>$699 USD / night</strong><a href="rates.html#seasons">See all seasonal rates</a></p>
-          <div class="booking-card__btns">
-            <a href="#availability" data-option="half" data-cal-month="2027-01" class="xp-btn xp-btn--solid">Check Half Casa dates</a>
-            <a data-location="book_card_half" href="https://www.airbnb.ca/rooms/54124007" target="_blank" rel="noopener" class="xp-btn xp-btn--navy">Book on Airbnb</a>
-          </div>
-        </article>
-
-      </div>
-      <ul class="book-why fade-in" aria-label="Why plan your stay with us">
-        <li>Concierge and airport transfers included</li>
-        <li>A direct line to the people who run the villa</li>
-      </ul>
-      <figure class="book-proof fade-in">
-        <blockquote>&ldquo;The home was spacious, clean and perfect for a large group and the pool and ocean views were definite highlights.&rdquo;</blockquote>
-        <figcaption>Vance, stayed with kids, December 2025 &middot; <strong>5.0</strong> on Airbnb from 15 reviews, all five stars &middot; <a href="index.html#reviews">Read them all</a></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- CHECK AVAILABILITY: the page's primary action. Trip details first, contact details after. -->
   <section class="book-contact section-padding" id="availability" aria-labelledby="availability-title">
     <div class="container">
       <div class="book-contact__head fade-in">
-        <p class="xp-eyebrow xp-eyebrow--center">Every detail, arranged before&nbsp;you&nbsp;land</p>
-        <h2 class="xp-display xp-display--3" id="availability-title">More than a booking. Let&rsquo;s plan your stay.</h2>
-        <p class="body-text mx-auto">Every stay includes private Liberia airport transfers, daily housekeeping, two freshly prepared breakfasts, and a dedicated concierge. <br class="book-contact__br">Send your dates below to check fit for your group or line up a private chef, grocery stocking, golf carts, and Marina Flamingo charters from day one.</p>
+        <p class="xp-eyebrow xp-eyebrow--center">Every detail, arranged before you land</p>
+        <h2 class="xp-display xp-display--3" id="availability-title">More than a booking.<br class="book-contact__br"> Let&rsquo;s plan your stay.</h2>
+        <p class="body-text mx-auto">Every stay includes private Liberia airport transfers, daily housekeeping, two freshly prepared breakfasts, and a dedicated concierge.</p>
+      </div>
+
+      <!-- Rate & capacity strip: price pre-qualification above the calendar now that the villa cards sit below the form.
+           "From" prices match the villa cards and rates.html. "Compare layouts" scrolls down to #options. -->
+      <div class="book-rates fade-in">
+        <ul class="book-rates__list" aria-label="Nightly rates">
+          <li class="book-rates__item"><span class="book-rates__casa"><span class="book-rates__name">Full Casa</span><span class="book-rates__meta">7 bedrooms &middot; up to 14 guests</span></span><span class="book-rates__cost"><span class="book-rates__price"><small>From</small> $1,999</span><span class="book-rates__unit">USD/night</span></span></li>
+          <li class="book-rates__item"><span class="book-rates__casa"><span class="book-rates__name">Half Casa</span><span class="book-rates__meta">3 bedrooms &middot; 4&ndash;6 guests</span></span><span class="book-rates__cost"><span class="book-rates__price"><small>From</small> $699</span><span class="book-rates__unit">USD/night</span></span></li>
+        </ul>
+        <p class="book-rates__note">4-night minimum &middot; <a href="#options">Compare layouts &darr;</a></p>
       </div>
 
       <!-- Availability calendar: js/availability.js fills the months from /api/availability
            (api/availability.js). Until the Airbnb feed is connected it shows every date as
-           open with a "being connected" note; book.html?demo=1 renders sample bookings. -->
-      <div class="avail fade-in" id="availability-calendar" data-endpoint="/api/availability" data-state="connecting">
+           open with a "being connected" note (it starts as "Loading live availability"); book.html?demo=1 renders sample bookings. -->
+      <div class="avail fade-in" id="availability-calendar" data-endpoint="/api/availability" data-state="loading">
         <div class="avail__bar">
           <button type="button" class="avail__nav" data-cal-prev aria-label="Previous month"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
-          <span class="xp-chip avail__badge" data-cal-badge hidden>Sample data</span>
+          <span class="xp-chip avail__badge" data-cal-badge hidden></span>
           <button type="button" class="avail__nav" data-cal-next aria-label="Next month"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></button>
         </div>
         <div class="avail__months" data-cal-months></div>
@@ -318,7 +249,7 @@
            (js/availability.js writes that line through data-cal-note). -->
       <div class="book-fine">
         <p id="stay-note">Four-night minimum; seven nights over Christmas, New Year&rsquo;s, March Break and Easter.</p>
-        <p data-cal-note>Live availability is being connected. Choose your dates and our team will confirm them personally, usually the same day.</p>
+        <p data-cal-note>Loading live availability&hellip;</p>
       </div>
 
       <div class="book-talk fade-in">
@@ -337,6 +268,86 @@
       </div>
     </div>
   </section>
+
+  <!-- BOOKING OPTIONS. id="january-rate": the site-wide bar and the homepage hero card link here while
+       the January rate runs (the rate sits inside each card). Remove the id in February 2027. -->
+  <section class="book-options section-padding" id="january-rate" aria-labelledby="options-title">
+    <div class="container" id="options">
+      <div class="book-options__head fade-in">
+        <p class="xp-eyebrow xp-eyebrow--center">Choose your stay</p>
+        <h2 class="xp-display xp-display--3" id="options-title">Full Casa or Half Casa</h2>
+        <p class="body-text mx-auto">Both include our concierge and private airport transfers from Liberia (LIR), and when you reserve the Half Casa, the pool and patio are exclusively yours and never shared with anyone else.<br><a href="the-casa.html#floorplans">Compare both layouts in detail</a>.</p>
+      </div>
+      <div class="booking-options fade-in">
+
+        <!-- FULL CASA -->
+        <article class="booking-card">
+          <span class="xp-chip">Most popular</span>
+          <h3>Full Casa</h3>
+          <p class="booking-card__sub">Everyone you love, under one roof</p>
+          <ul class="booking-details">
+            <li><strong>7 Bedrooms &middot; 6 Bathrooms</strong></li>
+            <li class="booking-details__break">Sleeps up to 14 guests</li>
+            <li>All 3 floors &middot; 2 kitchens &middot; 2 living rooms</li>
+            <li>Private infinity pool &middot; Rooftop terrace</li>
+            <li>Elevator access &middot; 24/7 security</li>
+          </ul>
+          <!-- January rate: shown in place of the "From" price below while the offer runs (styles.css hides
+               .option-card__from beside it). main.js removes [data-promo] after January 28, 2027; delete in February. -->
+          <div class="jr-card" data-promo>
+            <p class="jr-card__top"><span class="jr-card__label">The January rate</span><span class="jr-card__badge">20% off</span></p>
+            <p class="jr-card__dates">Nights from January 6 to 31</p>
+            <p class="jr-card__price"><s><span class="jr__sr">High-season rate </span>$2,499</s>$1,999<span class="jr-card__unit">USD / night</span></p>
+            <a class="jr-card__more" href="rates.html#seasons">See all seasonal rates</a>
+          </div>
+          <p class="option-card__from">From<strong>$1,999 USD / night</strong><a href="rates.html#seasons">See all seasonal rates</a></p>
+          <div class="booking-card__btns">
+            <!-- data-cal-month opens the calendar on January 2027; it does nothing once that month has passed. -->
+            <a href="#availability" data-option="full" data-cal-month="2027-01" class="xp-btn xp-btn--solid">Check Full Casa dates</a>
+            <a data-location="book_card_full" href="https://www.airbnb.ca/rooms/553696885568872196" target="_blank" rel="noopener" class="xp-btn xp-btn--navy">Book on Airbnb</a>
+          </div>
+        </article>
+
+        <!-- HALF CASA -->
+        <article class="booking-card">
+          <span class="xp-chip">Intimate getaway</span>
+          <h3>Half Casa</h3>
+          <p class="booking-card__sub">Pool and patio exclusively yours</p>
+          <ul class="booking-details">
+            <li><strong>3 Bedrooms &middot; 2.5 Bathrooms</strong></li>
+            <li class="booking-details__break">Sleeps 4 to 6 guests</li>
+            <li>Private first-floor residence &middot; Own entrance</li>
+            <li>Full kitchen &middot; Living &amp; dining area</li>
+            <li>Pool access &middot; 24/7 security</li>
+          </ul>
+          <!-- January 5 for the 2026-27 holidays only (January 6 and 7 are at the January rate). Restore "January 7" in February 2027. -->
+          <p class="booking-card__note">Not offered over the holidays, <span class="cn-nowrap">December 17 &ndash; January 5</span>.</p>
+          <div class="jr-card" data-promo>
+            <p class="jr-card__top"><span class="jr-card__label">The January rate</span><span class="jr-card__badge">30% off</span></p>
+            <p class="jr-card__dates">Nights from January 6 to 31</p>
+            <p class="jr-card__price"><s><span class="jr__sr">High-season rate </span>$999</s>$699<span class="jr-card__unit">USD / night</span></p>
+            <a class="jr-card__more" href="rates.html#seasons">See all seasonal rates</a>
+          </div>
+          <p class="option-card__from">From<strong>$699 USD / night</strong><a href="rates.html#seasons">See all seasonal rates</a></p>
+          <div class="booking-card__btns">
+            <a href="#availability" data-option="half" data-cal-month="2027-01" class="xp-btn xp-btn--solid">Check Half Casa dates</a>
+            <a data-location="book_card_half" href="https://www.airbnb.ca/rooms/54124007" target="_blank" rel="noopener" class="xp-btn xp-btn--navy">Book on Airbnb</a>
+          </div>
+        </article>
+
+      </div>
+      <ul class="book-why fade-in" aria-label="Why plan your stay with us">
+        <li>Concierge and airport transfers included</li>
+        <li>A direct line to the people who run the villa</li>
+      </ul>
+      <figure class="book-proof fade-in">
+        <blockquote>&ldquo;The home was spacious, clean and perfect for a large group and the pool and ocean views were definite highlights.&rdquo;</blockquote>
+        <figcaption>Vance, stayed with kids, December 2025 &middot; <strong>5.0</strong> on Airbnb from 15 reviews, all five stars &middot; <a href="index.html#reviews">Read them all</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- CHECK AVAILABILITY: the page's primary action. Trip details first, contact details after. -->
 
   <section class="xp-know" id="know" aria-labelledby="know-title">
     <div class="xp-wrap">
@@ -890,7 +901,7 @@
   <!-- schema:end -->
   <script src="js/lenis.min.js"></script>
   <script src="js/smooth-scroll.js"></script>
-  <script src="main.js?v=20261206b"></script>
+  <script src="main.js?v=20261222"></script>
   <script src="js/inquiry.js?v=20261208" defer></script>
   <!-- intl-tel-input 29.5.3, self-hosted in vendor/intl-tel-input -->
   <script src="vendor/intl-tel-input/js/intlTelInput.min.js"></script>
@@ -931,7 +942,7 @@
       input.form.addEventListener('submit', sync, true);
     })();
   </script>
-  <script src="js/availability.js?v=20261208b"></script>
+  <script src="js/availability.js?v=20261222"></script>
   <script>
   (function(){
     var sel = document.getElementById("option");
