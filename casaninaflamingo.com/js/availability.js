@@ -4,7 +4,8 @@
    · Fetches /api/availability (see api/availability.js). Blocked ranges are
      [start, end) with the end exclusive, so a guest may check in on the day
      another party checks out.
-   · Three states, all shown honestly in the note under the calendar:
+   · States, all shown honestly in the note under the calendar:
+       loading       while /api/availability is fetched (the page's own text)
        live          feed connected: booked nights are dimmed
        connecting    no feed yet (status "unconfigured"/"error", or the request
                      fails): every date shows as open and the note says the
@@ -46,6 +47,7 @@
   var HOLIDAY_ENDS = JR ? 'January\u00a05' : 'January\u00a07';   /* the January rate takes January 6 and 7, 2027 */
 
   var NOTES = {
+    loading:    'Loading live availability\u2026',
     live:       'Availability is refreshed a few times a day from our booking calendar. Every request is confirmed personally by our team.',
     connecting: 'Live availability is being connected. Choose your dates and our team will confirm them personally, usually the same day.',
     demo:       'Sample availability for design review. Live dates appear here once the booking calendar is connected.'
@@ -175,7 +177,7 @@
   function setState(state){
     root.setAttribute('data-state', state);
     noteEl.textContent = NOTES[state];
-    if (badgeEl) badgeEl.hidden = state !== 'demo';
+    if (badgeEl){ badgeEl.hidden = state !== 'demo'; badgeEl.textContent = state === 'demo' ? 'Sample data' : ''; }
   }
 
   function sampleBlocked(){
@@ -226,5 +228,5 @@
   var mq = window.matchMedia('(min-width: 760px)');
   (mq.addEventListener ? mq.addEventListener('change', render) : mq.addListener(render));
 
-  setState('connecting'); render(); load();
+  setState('loading'); render(); load();   /* 2026-12-22: starts as "Loading live availability"; the fallback note shows only if the feed fails */
 })();
