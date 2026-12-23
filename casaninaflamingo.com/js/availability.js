@@ -95,7 +95,7 @@
     var wrap = document.createElement('div'); wrap.className = 'avail__month';
     var h = document.createElement('h3'); h.className = 'avail__title'; h.textContent = fmtMonth.format(first); wrap.appendChild(h);
 
-    var grid = document.createElement('div'); grid.className = 'avail__grid'; grid.setAttribute('role', 'grid');
+    var grid = document.createElement('div'); grid.className = 'avail__grid'; grid.setAttribute('role', 'group'); grid.setAttribute('aria-label', fmtMonth.format(first));
     WEEKDAYS.forEach(function(w){ var c = document.createElement('span'); c.className = 'avail__wd'; c.textContent = w; grid.appendChild(c); });
 
     var lead = first.getDay();                                  /* Sunday-first, matching the audience's calendars */

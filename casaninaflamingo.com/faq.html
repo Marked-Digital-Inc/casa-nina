@@ -58,12 +58,24 @@
   <meta name="twitter:image:alt" content="Lounge seating by the infinity pool at Casa Nina Flamingo, looking out over Playa Flamingo bay">
 
   <!-- Fonts: brand pairing -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-italic-500-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/manrope-latin.woff2" crossorigin>
+  <!-- Fonts: the same Google Fonts files, served from this site so the first paint does not wait for another server -->
+  <style>
+    @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-italic-500-latin.woff2) format('woff2')}
+    @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin.woff2) format('woff2')}
+    @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin.woff2) format('woff2')}
+    @font-face{font-family:'Manrope';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2')}
+    @font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2')}
+    @font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2')}
+    @font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2')}
+    @font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2')}
+  </style>
 
-  <link rel="preload" as="image" href="images/gallery-pool-06.jpg" imagesrcset="images/gallery-pool-06.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=20261222">
+  <link rel="preload" as="image" href="images/gallery-pool-06-portrait.webp" type="image/webp" media="(max-aspect-ratio: 13/20)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/gallery-pool-06.jpg" imagesrcset="images/gallery-pool-06.webp" media="not all and (max-aspect-ratio: 13/20)" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=20261223">
   <style>
     /* ----------------------------------------------------------------
        PAGE OVERRIDES ONLY.
@@ -83,6 +95,7 @@
   </style>
 </head>
 <body class="page-cn">
+<script src="js/january.js?v=20261223"></script>
 
 <!-- SITE HEADER (shared chrome; styles live in styles.css section E) -->
 <header class="xp-header" id="nav">
@@ -121,9 +134,10 @@
 <!-- ===== Hero ===== -->
 <section class="xp-hero xp-hero--faq" id="top">
   <div class="xp-hero__img">
+    <picture><source media="(max-aspect-ratio: 13/20)" srcset="images/gallery-pool-06-portrait.webp" type="image/webp"><!-- upright phones: same photo and detail, without the sides that are cropped off -->
     <img class="xp-media__photo" src="images/gallery-pool-06.jpg" srcset="images/gallery-pool-06.webp"
       alt="Lounge seating under the teak ceiling at Casa Nina Flamingo, the infinity pool running out toward Playa Flamingo bay"
-      width="1600" height="1067" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()">
+      width="1600" height="1067" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()"></picture>
   </div>
   <div class="xp-hero-overlay" aria-hidden="true"></div><!-- the FAQ's navy overlay, kept in place of the explore veil -->
   <div class="xp-wrap xp-hero__inner">
@@ -1997,9 +2011,8 @@
   updateToggleAllLabel();
 })();
 </script>
-<script src="main.js"></script>
+<script src="main.js?v=20261223"></script>
 
-<script type="text/javascript" src="/unprotected/back_to_spaceship.js?hash=4975d460e508829e8fb64d3962bc44ad35f3a95a"></script>
 
 </body>
 </html>

@@ -61,7 +61,8 @@
 <meta name="twitter:image" content="https://casaninaflamingo.com/images/og/explore.jpg">
 
 <!-- Performance · LCP preload (will 404 harmlessly until the hero photo is exported) -->
-<link rel="preload" as="image" href="images/explore-hero-aerial.jpg" imagesrcset="images/explore-hero-aerial.webp" fetchpriority="high">
+<link rel="preload" as="image" href="images/explore-hero-aerial-portrait.webp" type="image/webp" media="(max-aspect-ratio: 13/20)" fetchpriority="high">
+<link rel="preload" as="image" href="images/explore-hero-aerial.jpg" imagesrcset="images/explore-hero-aerial.webp" media="not all and (max-aspect-ratio: 13/20)" fetchpriority="high">
 
 <!-- ══════════════════════════════════════════════════════════════════
      INTEGRATION NOTES (for Marked Digital)
@@ -107,9 +108,21 @@
         if the pin moves.
      ══════════════════════════════════════════════════════════════════ -->
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-italic-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/manrope-latin.woff2" crossorigin>
+<!-- Fonts: the same Google Fonts files, served from this site so the first paint does not wait for another server -->
+<style>
+  @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-italic-latin.woff2) format('woff2')}
+  @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-italic-latin.woff2) format('woff2')}
+  @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin.woff2) format('woff2')}
+  @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin.woff2) format('woff2')}
+  @font-face{font-family:'Manrope';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2')}
+  @font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2')}
+  @font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2')}
+  @font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2')}
+  @font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2')}
+</style>
 
 <!-- schema:start -->
   <script type="application/ld+json">
@@ -770,7 +783,7 @@
   </script>
   <!-- schema:end -->
 
-<link rel="stylesheet" href="styles.css?v=20261222">
+<link rel="stylesheet" href="styles.css?v=20261223">
 <style>
   /* ----------------------------------------------------------------
      PAGE OVERRIDES ONLY.
@@ -791,6 +804,7 @@
 </head>
 
 <body class="xp-page page-cn">
+<script src="js/january.js?v=20261223"></script>
 
 <div class="xp-progress" aria-hidden="true"></div>
 
@@ -833,10 +847,11 @@
 <!-- ══════════════ HERO ══════════════ -->
 <section class="xp-hero">
   <div class="xp-hero__img">
+    <picture><source media="(max-aspect-ratio: 13/20)" srcset="images/explore-hero-aerial-portrait.webp" type="image/webp"><!-- upright phones: same photo and detail, without the sides that are cropped off -->
     <img class="xp-media__photo" src="images/explore-hero-aerial.jpg" srcset="images/explore-hero-aerial.webp"
       alt="Aerial view of Casa Nina Flamingo, marked with a pin, on the hillside above Playa Flamingo's white-sand bay in Guanacaste, Costa Rica"
       width="2000" height="1500" loading="eager" fetchpriority="high" decoding="async"
-      onerror="this.remove()">
+      onerror="this.remove()"></picture>
   </div>
   <div class="xp-hero-overlay" aria-hidden="true"></div><!-- the FAQ's navy overlay (2026-09-15), replacing the lighter .xp-hero__veil -->
   <div class="xp-wrap xp-hero__inner">
@@ -1344,7 +1359,7 @@
     </div>
   </footer>
 
-<script src="main.js"></script>
+<script src="main.js?v=20261223"></script>
 <!-- Site-wide smooth scrolling (shared across all pages) -->
 <script src="js/lenis.min.js"></script>
 <script src="js/smooth-scroll.js"></script>
@@ -1506,7 +1521,6 @@
 </script>
 
 
-<script type="text/javascript" src="/unprotected/back_to_spaceship.js?hash=4975d460e508829e8fb64d3962bc44ad35f3a95a"></script>
 
 </body>
 </html>
