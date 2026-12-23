@@ -2763,17 +2763,18 @@ body.lb-open{ overflow:hidden; }
 
 /* ============================================================================
    THE JANUARY RATE (one-off promotion, nights January 6 to 31, 2027)
-   · .jr-bar      site-wide bar, built by main.js above the fixed header
+   · .jr-bar      site-wide bar, built by js/january.js above the fixed header
    · .jr-band     homepage band under the hero (index.html)
    · .jr          offer panel (book.html #january-rate, rates.html)
    · .is-promo    January-rate nights on the availability calendar (js/availability.js)
-   Panels carry [data-promo]; main.js removes them after January 28, 2027.
+   Panels carry [data-promo]; js/january.js removes them after January 28, 2027.
    Delete this block in February 2027 along with the panels.
    ============================================================================ */
 
 /* Bar: one offer line and a navy "See dates" button. Desktop shows the prices as detail;
    phones and portrait tablets (900px and below) show the headline only, larger, over two rows. */
 html.has-jr-bar body{ padding-top:var(--jr-bar-h, 52px); }
+html.has-jr-bar .xp-header{ top:var(--jr-bar-h, 52px); }   /* first paint; js/january.js then moves it with the scroll */
 .jr-bar{
   position:absolute; top:0; left:0; right:0; z-index:998;   /* under the header (1000) and the mobile menu (999) */
   display:flex; align-items:center; justify-content:center;

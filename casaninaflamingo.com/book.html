@@ -58,14 +58,27 @@
   <meta name="twitter:description" content="Plan your stay at Casa Nina Flamingo: the Full Casa (7 bedrooms, sleeps 14) or private Half Casa (3 bedrooms), steps from Playa Flamingo, Costa Rica.">
   <meta name="twitter:image" content="https://casaninaflamingo.com/images/og/book.jpg">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="images/gallery-pool-12.jpg" imagesrcset="images/gallery-pool-12.webp" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-italic-400-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/manrope-latin.woff2" crossorigin>
+  <!-- Fonts: the same Google Fonts files, served from this site so the first paint does not wait for another server -->
+  <style>
+    @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-italic-400-latin.woff2) format('woff2')}
+    @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/cormorant-garamond-latin.woff2) format('woff2')}
+    @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin.woff2) format('woff2')}
+    @font-face{font-family:'Manrope';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2')}
+    @font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2')}
+    @font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2')}
+    @font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2')}
+    @font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2')}
+  </style>
+  <link rel="preload" as="image" href="images/gallery-pool-12-portrait.webp" type="image/webp" media="(max-aspect-ratio: 13/20)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/gallery-pool-12.jpg" imagesrcset="images/gallery-pool-12.webp" media="not all and (max-aspect-ratio: 13/20)" fetchpriority="high">
   <link rel="stylesheet" href="vendor/intl-tel-input/css/intlTelInput.css">
-  <link rel="stylesheet" href="styles.css?v=20261222">
+  <link rel="stylesheet" href="styles.css?v=20261223">
 </head>
 <body class="page-cn page-book">
+<script src="js/january.js?v=20261223"></script>
 
   <!-- SITE HEADER -->
   <header class="xp-header" id="nav">
@@ -105,9 +118,10 @@
   <!-- HERO: the utility-page hero shared with faq.html (same placeholder gradient until the photo lands) -->
   <section class="xp-hero" id="top">
     <div class="xp-hero__img">
+      <picture><source media="(max-aspect-ratio: 13/20)" srcset="images/gallery-pool-12-portrait.webp" type="image/webp"><!-- upright phones: same photo and detail, without the sides that are cropped off -->
       <img class="xp-media__photo" src="images/gallery-pool-12.jpg" srcset="images/gallery-pool-12.webp"
         alt="Balcony chairs and red ginger flowers at Casa Nina Flamingo, with Playa Flamingo bay and the hills beyond"
-        width="1968" height="1334" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()">
+        width="1968" height="1334" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()"></picture>
     </div>
     <div class="xp-hero-overlay" aria-hidden="true"></div>
     <div class="xp-wrap xp-hero__inner">
@@ -292,7 +306,7 @@
             <li>Elevator access &middot; 24/7 security</li>
           </ul>
           <!-- January rate: shown in place of the "From" price below while the offer runs (styles.css hides
-               .option-card__from beside it). main.js removes [data-promo] after January 28, 2027; delete in February. -->
+               .option-card__from beside it). js/january.js removes [data-promo] after January 28, 2027; delete in February. -->
           <div class="jr-card" data-promo>
             <p class="jr-card__top"><span class="jr-card__label">The January rate</span><span class="jr-card__badge">20% off</span></p>
             <p class="jr-card__dates">Nights from January 6 to 31</p>
@@ -900,7 +914,7 @@
   <!-- schema:end -->
   <script src="js/lenis.min.js"></script>
   <script src="js/smooth-scroll.js"></script>
-  <script src="main.js?v=20261222"></script>
+  <script src="main.js?v=20261223"></script>
   <script src="js/inquiry.js?v=20261208" defer></script>
   <!-- intl-tel-input 29.5.3, self-hosted in vendor/intl-tel-input -->
   <script src="vendor/intl-tel-input/js/intlTelInput.min.js"></script>
@@ -941,7 +955,7 @@
       input.form.addEventListener('submit', sync, true);
     })();
   </script>
-  <script src="js/availability.js?v=20261222"></script>
+  <script src="js/availability.js?v=20261223"></script>
   <script>
   (function(){
     var sel = document.getElementById("option");
@@ -971,7 +985,6 @@
   })();
   </script>
 
-<script type="text/javascript" src="/unprotected/back_to_spaceship.js?hash=4975d460e508829e8fb64d3962bc44ad35f3a95a"></script>
 
 </body>
 </html>
