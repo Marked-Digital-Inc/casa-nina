@@ -13,12 +13,20 @@
        demo          book.html?demo=1 renders sample bookings so the design
                      can be reviewed before the feed exists (never on by default)
    · Picking a start and end date fills #checkin / #checkout in the form, and
-     typing dates into the form highlights them here.
+     typing dates into the form highlights them here. If a booking lies between
+     the two, the second date becomes the new check-in (2026-12-29).
    · Two months side by side from 760px up, one below. Past dates disabled.
    · The line under the calendar states the stay rules for the picked dates:
      four-night minimum; over the holidays (nights of December 17 to January 7,
      the Holiday season on rates.html) seven nights and the Full Casa only.
      It never blocks a request: the team confirms every one personally.
+   · The same line gives the estimated stay total: every night is added up at
+     its own rate (RATES below, the figures on rates.html, plus the January
+     rate), so a stay across two seasons is right. It shows the Full Casa and
+     the Half Casa, or only the one the guest has chosen (then with a price per
+     guest). A stay under the minimum gets the price of the shortest stay
+     instead. The [data-cal-inc] note (what is included, taxes and fees) shows
+     with any price; its wording is in book.html.
    · The January rate (window.CN_JANUARY_RATE, set in main.js): its nights get
      a gold dot, the line under the calendar names the rate, and those nights
      are not holiday nights (January 6 and 7, 2027: four-night minimum and
@@ -36,6 +44,7 @@
   var monthsEl   = root.querySelector('[data-cal-months]');
   var noteEl     = root.querySelector('[data-cal-note]') || document.querySelector('[data-cal-note]');   /* 2026-12-08: the note sits in the small print under the form buttons */
   var pickEl     = root.querySelector('[data-cal-pick]');
+  var incEl      = root.querySelector('[data-cal-inc]');              /* "Includes ... Taxes & Airbnb fees ..." */
   var prevBtn    = root.querySelector('[data-cal-prev]');
   var nextBtn    = root.querySelector('[data-cal-next]');
   var badgeEl    = root.querySelector('[data-cal-badge]');
@@ -45,6 +54,21 @@
   var MIN_NIGHTS = 4, HOLIDAY_MIN_NIGHTS = 7;
   var JR = window.CN_JANUARY_RATE && window.CN_JANUARY_RATE.active ? window.CN_JANUARY_RATE : null;
   var HOLIDAY_ENDS = JR ? 'January\u00a05' : 'January\u00a07';   /* the January rate takes January 6 and 7, 2027 */
+
+  /* Nightly rates in USD. These are the figures printed on rates.html: when a rate
+     changes, change it in both places. The January rate comes from js/january.js. */
+  var RATES = {
+    holiday: { full: 3499, half: null },                            /* December 17 to January 7; no Half Casa */
+    high:    { full: 2499, half: 999 },                             /* January 8 to May 31, November 1 to December 16 */
+    quiet:   { full: 2199, half: 799 },                             /* June 1 to August 31 */
+    green:   { full: 1999, half: 699 }                              /* September 1 to October 31 */
+  };
+  var CASAS = { full: { name: 'Full\u00a0Casa', guests: 14 }, half: { name: 'Half\u00a0Casa', guests: 6 } };
+
+  /* The form's Booking Option starts on Full Casa, so its value alone does not say the
+     guest chose it. They have once they change it, use a "Check Full/Half Casa dates"
+     button, or arrive on a link with ?option=. Until then both totals show. */
+  var optionChosen = /[?&]option=(full|half)(&|$)/.test(location.search);
 
   var NOTES = {
     loading:    'Loading live availability\u2026',
@@ -74,6 +98,22 @@
   function isPromoNight(d){ return !!(JR && JR.isNight(d)); }
   function isHolidayNight(d){ if (isPromoNight(d)) return false; var m = d.getMonth(), day = d.getDate(); return (m === 11 && day >= 17) || (m === 0 && day <= 7); }   /* same rule as js/rates.js, minus January-rate nights */
   function rangeHasHolidayNight(a, b){ for (var d = new Date(a); d < b; d = addDays(d, 1)){ if (isHolidayNight(d)) return true; } return false; }
+  function nightRate(d, casa){                      /* USD for the night starting on d; null if that casa is not offered */
+    if (isPromoNight(d)) return JR[casa];
+    if (isHolidayNight(d)) return RATES.holiday[casa];
+    var m = d.getMonth();
+    return (m >= 5 && m <= 7 ? RATES.quiet : m === 8 || m === 9 ? RATES.green : RATES.high)[casa];
+  }
+  function quote(a, b, casa){                       /* the nights of [a, b) added up: { total, parts: [{ rate, nights }] } */
+    var total = 0, parts = [], at = {};
+    for (var d = new Date(a); d < b; d = addDays(d, 1)){
+      var r = nightRate(d, casa); if (r === null) return null;
+      if (at[r] === undefined){ at[r] = parts.length; parts.push({ rate: r, nights: 0 }); }
+      parts[at[r]].nights++; total += r;
+    }
+    return { total: total, parts: parts };
+  }
+  function usd(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
   function monthsVisible(){ return window.matchMedia('(min-width: 760px)').matches ? 2 : 1; }
   var fmtMonth = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
   var fmtLong  = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
@@ -133,30 +173,74 @@
       selStart = date; selEnd = null; clearInputs(); render(); return;
     }
     /* second click = check-out (that day itself may be someone else's check-in) */
-    if (rangeHasBlockedNight(selStart, date)){ say('Those dates include a booked night. Try a shorter stay or a different start.'); return; }
+    if (rangeHasBlockedNight(selStart, date)){
+      if (btn.classList.contains('is-blocked')){ say('Those dates include a booked night. Try a shorter stay or a different start.'); return; }
+      /* a free day on the far side of a booking: start again from there, or the guest is stuck with the first check-in */
+      selStart = date; clearInputs(); render();
+      say('Those dates include a booked night, so check-in is now ' + fmtShort.format(date) + '. Choose your check-out date.'); return;
+    }
     selEnd = date; render(); writeInputs();
   }
 
   function updatePick(){
-    if (selStart && selEnd){
-      var n = nightsBetween(selStart, selEnd);
-      var text = fmtShort.format(selStart) + ' \u2192 ' + fmtShort.format(selEnd) + ' \u00b7 ' + n + (n === 1 ? ' night' : ' nights');
-      if (rangeHasHolidayNight(selStart, selEnd)){
-        if (optionEl && optionEl.value === 'half') text += ' \u00b7 the Half Casa is not offered over the holidays, December\u00a017\u00a0\u2013\u2060\u00a0' + HOLIDAY_ENDS;   /* the dates never split, even after the dash */
-        else if (n < HOLIDAY_MIN_NIGHTS) text += ' \u00b7 seven-night minimum over the holidays';
-      } else if (n < MIN_NIGHTS) text += ' \u00b7 four-night minimum';
-      var promo = JR ? JR.nightsIn(selStart, selEnd) : 0;
-      if (promo){
-        var rate = JR.usd(optionEl && optionEl.value === 'half' ? JR.half : JR.full) + ' USD a night';
-        text += promo === n ? ' \u00b7 January rate, ' + rate
-                            : ' \u00b7 ' + promo + ' of ' + n + ' nights at the January rate, ' + rate;
-      }
-      pickEl.textContent = text; pickEl.hidden = false;
-    } else if (selStart){
-      pickEl.textContent = 'Check-in ' + fmtShort.format(selStart) + '. Now choose your check-out date.'; pickEl.hidden = false;
-    } else { pickEl.hidden = true; pickEl.textContent = ''; }
+    if (selStart && selEnd) showStay();
+    else if (selStart) say('Check-in ' + fmtShort.format(selStart) + '. Now choose your check-out date.');
+    else { pickEl.hidden = true; pickEl.textContent = ''; showIncludes(false); }
   }
-  function say(msg){ pickEl.textContent = msg; pickEl.hidden = false; }
+  function say(msg){ pickEl.textContent = msg; pickEl.hidden = false; showIncludes(false); }
+  function showIncludes(on){ if (incEl) incEl.hidden = !on; pickEl.classList.toggle('has-inc', !!(on && incEl)); }
+
+  /* Jan 11 -> Jan 15 . 4 nights . Full Casa: Est. $7,996 USD ($1,999/nt) . Half Casa: Est. $2,796 USD ($699/nt) */
+  function showStay(){
+    var n = nightsBetween(selStart, selEnd), holiday = rangeHasHolidayNight(selStart, selEnd);
+    var min = holiday ? HOLIDAY_MIN_NIGHTS : MIN_NIGHTS;
+    var chosen = optionChosen && optionEl ? optionEl.value : '';
+    var casas = holiday ? ['full'] : chosen ? [chosen] : ['full', 'half'];
+    var line = [[fmtShort.format(selStart) + ' \u2192 ' + fmtShort.format(selEnd)], [n + (n === 1 ? ' night' : ' nights')]];
+
+    if (holiday && chosen === 'half') line.push(['the Half Casa is not offered over the holidays, December\u00a017\u00a0\u2013\u2060\u00a0' + HOLIDAY_ENDS]);   /* the dates never split, even after the dash */
+    if (n < min){
+      line.push([min + (holiday ? '-night minimum over the holidays' : '-night minimum applies') + ' (' + min + '\u00a0nights from ' +
+        casas.map(function(c){ return usd(shortestStay(min, c)) + '\u00a0USD ' + CASAS[c].name; }).join(' / ') + ')']);
+    } else {
+      casas.forEach(function(c){ line.push(casaTotal(c, casas.length === 1)); });
+    }
+    writeLine(line);
+    showIncludes(true);
+  }
+
+  /* What the shortest allowed stay from the picked check-in costs. Four nights that would
+     run into the holidays are priced at the check-in night's rate: they can start earlier. */
+  function shortestStay(min, casa){
+    var end = addDays(selStart, min);
+    if (min === MIN_NIGHTS && rangeHasHolidayNight(selStart, end)) return min * nightRate(selStart, casa);
+    return quote(selStart, end, casa).total;
+  }
+
+  /* Full Casa: <strong>Est. $7,996 USD</strong> ($1,999/nt . ~$571/guest for 14) */
+  function casaTotal(casa, perGuest){
+    var q = quote(selStart, selEnd, casa), strong = document.createElement('strong'), detail = document.createElement('span');
+    strong.textContent = 'Est.\u00a0' + usd(q.total) + '\u00a0USD';
+    var how = q.parts.length === 1 ? usd(q.parts[0].rate) + '/nt'
+      : q.parts.map(function(p, i){ return p.nights + (i ? '' : p.nights === 1 ? '\u00a0night' : '\u00a0nights') + '\u00a0at\u00a0' + usd(p.rate); }).join(' + ');
+    if (perGuest) how += ' \u00b7 ~' + usd(q.total / CASAS[casa].guests) + '/guest\u00a0for\u00a0' + CASAS[casa].guests;
+    detail.className = 'avail__how'; detail.textContent = '(' + how + ')';
+    return [CASAS[casa].name + ':\u00a0', strong, ' ', detail];
+  }
+
+  /* Each part of the line is its own segment, so it wraps between parts and never starts a row with a dot (styles.css). */
+  function writeLine(line){
+    var clip = document.createElement('span'), segs = document.createElement('span');
+    clip.className = 'avail__line'; segs.className = 'avail__segs'; clip.appendChild(segs);
+    line.forEach(function(parts, i){
+      var seg = document.createElement('span'); seg.className = 'avail__seg';
+      if (i){ var dot = document.createElement('span'); dot.className = 'avail__dot'; dot.textContent = ' \u00b7 '; seg.appendChild(dot); }
+      parts.forEach(function(p){ seg.appendChild(typeof p === 'string' ? document.createTextNode(p) : p); });
+      segs.appendChild(seg);
+    });
+    if (!pickEl.hidden && pickEl.textContent === clip.textContent) return;      /* unchanged: a screen reader is not told twice */
+    pickEl.textContent = ''; pickEl.appendChild(clip); pickEl.hidden = false;
+  }
 
   function writeInputs(){
     if (checkinEl)  checkinEl.value  = iso(selStart);
@@ -210,7 +294,9 @@
   nextBtn.addEventListener('click', function(){ view = new Date(view.getFullYear(), view.getMonth() + 1, 1); render(); });
   if (checkinEl)  checkinEl.addEventListener('change', fromInputs);
   if (checkoutEl) checkoutEl.addEventListener('change', fromInputs);
-  if (optionEl)   optionEl.addEventListener('change', function(){ if (selStart && selEnd) updatePick(); });
+  function chose(){ optionChosen = true; if (selStart && selEnd) updatePick(); }
+  if (optionEl)   optionEl.addEventListener('change', chose);
+  document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('[data-option]')) chose(); });   /* book.html has set the option by now */
 
   /* Open the calendar on a given month: data-cal-month="2027-01" on a link, or book.html?month=2027-01 */
   function showMonth(ym){

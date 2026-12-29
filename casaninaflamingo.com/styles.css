@@ -3049,3 +3049,25 @@ html.has-jr-bar .xp-header{ top:var(--jr-bar-h, 52px); }   /* first paint; js/ja
   .page-book .book-rates__price{ font-size:21px; }
   .page-book .book-rates__note{ margin-top:10px; }
 }
+
+/* 2026-12-29: book page, the stay total under the calendar (js/availability.js).
+   The line is a row of segments with a dot between them. Segments wrap whole, and
+   one that starts a new row loses its dot: the dots hang in the left margin of the
+   row, which .avail__line clips. .avail__inc is the note under the totals; on wide
+   screens it is the lower half of the cream panel. */
+.page-book .avail__line{ display:block; overflow:hidden; }
+.page-book .avail__segs{ display:flex; flex-wrap:wrap; margin-left:-1.05em; }
+.page-book .avail__seg{ position:relative; min-width:0; padding-left:1.05em; }
+.page-book .avail__dot{ position:absolute; left:.4em; }
+.page-book .avail__seg strong{ font-weight:700; }
+.page-book .avail__how{ display:inline-block; }   /* the bracket drops to the next row whole on a phone */
+.page-book .avail__inc{ margin:0; font-size:12.5px; font-weight:400; line-height:1.5; color:var(--cn-ink-muted); }
+.page-book .avail__inc[hidden]{ display:none; }
+@media (min-width: 769px){
+  .page-book .avail__pick.has-inc:not([hidden]){ padding-bottom:4px; }
+  .page-book .avail__inc:not([hidden]){ padding:0 18px 13px; background:rgba(194,154,91,.1); border-left:3px solid var(--cn-gold); }
+}
+@media (max-width: 768px){
+  .page-book .avail__pick:not([hidden]), .page-book .avail__inc:not([hidden]){ flex:0 0 100%; }
+  .page-book .avail__inc{ text-wrap:balance; }
+}
